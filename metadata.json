@@ -1,0 +1,6 @@
+{
+  "name": "Clarity Budget & Expense Tracker",
+  "description": "A calm, payday-aware mobile budget and expense tracker prototype that shows how much you can safely spend today while protecting bills, essentials, and reserves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

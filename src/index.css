@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --color-bg-base: #E2ECF5;
+    --color-bg-surface: #F4F8FC;
+    --color-bg-tint: #E0F2FE;
+    --color-bg-subtle: #F0F9FF;
+    --color-accent: #0369A1;
+    --color-accent-hover: #075985;
+    --color-sky-vivid: #0284C7;
+    --color-sky-mid: #38BDF8;
+    --color-sky-light: #7DD3FC;
+    --color-border: #D4E4F4;
+    --color-border-accent: #BAE6FD;
+    --color-text-primary: #0C1926;
+    --color-text-secondary: #1E3A5F;
+    --color-text-muted: #3B556E;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-base);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #BAE6FD;
+    color: #0C1926;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scaling support when Larger Text accessibility mode is toggled */
+.scale-large-text {
+  font-size: 112.5%;
+}
+
+/* Modern surface & card entrance animations */
+@keyframes surfaceFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chartEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-surface-in {
+  animation: surfaceFadeUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-surface-delay-1 {
+  animation: surfaceFadeUp 280ms cubic-bezier(0.16, 1, 0.3, 1) 45ms both;
+}
+
+.animate-surface-delay-2 {
+  animation: surfaceFadeUp 300ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.animate-expand-in {
+  animation: expandReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-chart-entrance {
+  animation: chartEntrance 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.animate-sheet-in {
+  animation: sheetSlideUp 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Tactile modern fintech card & button styles */
+.hero-sky-card {
+  background: linear-gradient(145deg, #E0F2FE 0%, #EAF6FF 55%, #F0F9FF 100%);
+  box-shadow:
+    0 10px 26px -8px rgba(3, 105, 161, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.surface-card {
+  background-color: #FFFFFF;
+  box-shadow:
+    0 4px 16px -4px rgba(12, 25, 38, 0.05),
+    0 1px 2px 0 rgba(12, 25, 38, 0.02);
+}
+
+.btn-primary-sky {
+  background: linear-gradient(180deg, #0284C7 0%, #0369A1 100%);
+  box-shadow:
+    0 4px 12px -2px rgba(3, 105, 161, 0.32),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 160ms ease;
+}
+
+.btn-primary-sky:hover {
+  background: linear-gradient(180deg, #0369A1 0%, #075985 100%);
+}
+
+.btn-primary-sky:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary-sky {
+  background-color: #F0F9FF;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease;
+}
+
+.btn-secondary-sky:hover {
+  background-color: #E0F2FE;
+}
+
+.btn-secondary-sky:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-surface-in,
+  .animate-surface-delay-1,
+  .animate-surface-delay-2,
+  .animate-expand-in,
+  .animate-chart-entrance,
+  .animate-sheet-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.force-reduced-motion *,
+.force-reduced-motion ::before,
+.force-reduced-motion ::after {
+  animation-duration: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+.force-reduced-motion .animate-surface-in,
+.force-reduced-motion .animate-surface-delay-1,
+.force-reduced-motion .animate-surface-delay-2,
+.force-reduced-motion .animate-expand-in,
+.force-reduced-motion .animate-chart-entrance,
+.force-reduced-motion .animate-sheet-in {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
