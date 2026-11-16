@@ -1,0 +1,27 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+.pnpm-store/
+.android-tools/
+.env*
+*.jks
+*.keystore
+*.p12
+*.dpapi
+
+# Local signing, build artifacts, and budget data
+*.pem
+*.key
+*.pfx
+*.apk
+*.aab
+*.idsig
+*.claritybackup
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.csv

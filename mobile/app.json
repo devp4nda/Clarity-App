@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Clarity",
+    "slug": "clarity-budget",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "claritybudget",
+    "android": {
+      "package": "app.budgettracker.expense",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-sqlite", { "useSQLCipher": true }],
+      "expo-secure-store",
+      "expo-notifications",
+      "./plugins/with-release-signing.cjs"
+    ]
+  }
+}
